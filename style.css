@@ -1,0 +1,21 @@
+:root{--navy:#16264A;--yellow:#FFC93C;--ground:#F5F6FA;--muted:#5B6478;--line:#D9DCE5}
+*{box-sizing:border-box}
+body{margin:0;background:var(--ground);color:var(--navy);font-family:'Readex Pro',system-ui,sans-serif;line-height:1.8}
+header{background:var(--navy);color:#fff;padding:28px 20px}
+header .wrap{display:flex;align-items:center;gap:14px}
+.logo{width:48px;height:48px;border-radius:14px;background:var(--yellow);color:var(--navy);display:flex;align-items:center;justify-content:center;font-weight:700;font-size:26px;flex:none}
+header h1{margin:0;font-size:24px}
+header p{margin:2px 0 0;color:#D5DBEA;font-size:14px}
+.wrap{max-width:760px;margin:0 auto}
+main{padding:24px 20px 48px}
+section{background:#fff;border-radius:18px;padding:20px 22px;margin:0 0 16px}
+h2{font-size:19px;margin:0 0 8px}
+h3{font-size:16px;margin:16px 0 4px}
+ul{padding-inline-start:22px;margin:6px 0}
+a{color:var(--navy);font-weight:600}
+.muted{color:var(--muted);font-size:14px}
+.en{direction:ltr;text-align:left}
+nav{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+nav a{background:#fff;color:var(--navy);text-decoration:none;padding:8px 14px;border-radius:12px;font-size:14px}
+.btn{display:inline-block;background:var(--yellow);color:var(--navy);text-decoration:none;padding:12px 18px;border-radius:14px;font-weight:700}
+footer{text-align:center;color:var(--muted);font-size:13px;padding:0 20px 32px}
