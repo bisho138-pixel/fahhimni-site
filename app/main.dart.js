@@ -9445,9 +9445,11 @@ ahB:function ahB(){},
 ahA:function ahA(){},
 ahz:function ahz(){},
 ahD:function ahD(){},
-ail:function ail(a,b){this.a=a
-this.c=b
-this.d=!1},
+ail:function ail(a,b,c){var _=this
+_.a=a
+_.c=b
+_.d=!1
+_.x=c},
 bbo(a){var s,r
 for(s=0;s<16;++s){r=B.FN[s]
 if(r.a===a)return r}return null},
@@ -56098,7 +56100,7 @@ r.push(new A.adp(g.d,q,g.a,e))}q=A.b78(r,!0,!0,!0)
 r=r.length
 s.push(new A.WB(new A.aDr(170,10,10,1.05,e),q,e,B.af,!1,e,e,B.aTj,!0,e,e,r,B.bg,e,e,B.X,B.bu,e))
 s.push(B.p2)
-c=J.e(c.a,d)?"Version 41":"\u0646\u0633\u062e\u0629 41"
+c=J.e(c.a,d)?"Version 42":"\u0646\u0633\u062e\u0629 42"
 s.push(A.eP(A.a6(c,e,e,e,A.cn(e,e,B.bF,e,e,e,e,e,e,e,e,11,e,e,e,e,e,!0,e,e,e,e,e,e,e,e),e,e),e,e))
 return A.n6(e,e,A.hZ(!0,A.b_u(A.Y_(s,B.ax4,B.af),f.gau1()),B.al,!0))}}
 A.aNz.prototype={
@@ -57236,7 +57238,7 @@ s=1
 break}j=t.N
 i=t.z
 s=7
-return A.r(k.wc("touch_seen",A.aa(["p_platform","web","p_version","41"],j,i),i),$async$wg)
+return A.r(k.wc("touch_seen",A.aa(["p_platform","web","p_version","42"],j,i),i),$async$wg)
 case 7:l=b
 if(t.f.b(l))n.b=A.bg0(A.ha(l,j,i))
 p=2
@@ -132938,7 +132940,7 @@ q.xb($.b1H())
 return q})
 s($,"bDY","b0",()=>A.bnI("ar"))
 s($,"byb","cB",()=>new A.ahy(B.a9H))
-s($,"byg","b1J",()=>new A.ail(A.bji(),A.b7d(null,null,!1,A.a2("byf"))))
+s($,"byg","b1J",()=>new A.ail(A.bji(),A.b7d(null,null,!1,A.a2("byf")),A.t(t.N,A.a2("+(o,j)"))))
 s($,"bCb","bdQ",()=>A.bu("[\\u0600-\\u06FF]",!0,!1,!1))
 s($,"bCc","bdR",()=>A.bu("\\\\(?:text|mathrm|textbf)\\s*\\{([^{}]*[\\u0600-\\u06FF][^{}]*)\\}|([\\u0600-\\u06FF][\\u0600-\\u06FF\\u064B-\\u065F\\s\u060c\u061b:]*)",!0,!1,!1))
 s($,"bCF","bed",()=>A.aDL(1,1,500))
