@@ -56100,7 +56100,7 @@ r.push(new A.adp(g.d,q,g.a,e))}q=A.b78(r,!0,!0,!0)
 r=r.length
 s.push(new A.WB(new A.aDr(170,10,10,1.05,e),q,e,B.af,!1,e,e,B.aTj,!0,e,e,r,B.bg,e,e,B.X,B.bu,e))
 s.push(B.p2)
-c=J.e(c.a,d)?"Version 43":"\u0646\u0633\u062e\u0629 43"
+c=J.e(c.a,d)?"Version 44":"\u0646\u0633\u062e\u0629 44"
 s.push(A.eP(A.a6(c,e,e,e,A.cn(e,e,B.bF,e,e,e,e,e,e,e,e,11,e,e,e,e,e,!0,e,e,e,e,e,e,e,e),e,e),e,e))
 return A.n6(e,e,A.hZ(!0,A.b_u(A.Y_(s,B.ax4,B.af),f.gau1()),B.al,!0))}}
 A.aNz.prototype={
@@ -57238,7 +57238,7 @@ s=1
 break}j=t.N
 i=t.z
 s=7
-return A.r(k.wc("touch_seen",A.aa(["p_platform","web","p_version","43"],j,i),i),$async$wg)
+return A.r(k.wc("touch_seen",A.aa(["p_platform","web","p_version","44"],j,i),i),$async$wg)
 case 7:l=b
 if(t.f.b(l))n.b=A.bg0(A.ha(l,j,i))
 p=2
