@@ -47,7 +47,7 @@
   .ghost{background:transparent;border:1px solid var(--line);color:#C9D1E4;border-radius:10px;padding:7px 12px;font-size:13px}
   .ghost.on{border-color:var(--yellow);color:var(--yellow)}
 
-  .kpis{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:10px}
+  .kpis{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:10px}
   .kpi{background:var(--navy);border-radius:16px;padding:12px 14px;min-width:0}
   .kpi .l{color:var(--muted);font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
   .kpi .v{font-size:26px;font-weight:700;margin-top:4px;line-height:1.15}
@@ -58,7 +58,7 @@
   .bump{animation:bump .9s ease}
   @keyframes bump{0%{transform:scale(1)}30%{transform:scale(1.18)}100%{transform:scale(1)}}
 
-  .grid{flex:1;min-height:0;display:grid;grid-template-columns:1.05fr 1.25fr 1.25fr 1fr;grid-template-rows:1fr 1fr;gap:12px}
+  .grid{flex:1;min-height:0;display:grid;grid-template-columns:1fr 1.15fr 1.1fr 1.1fr 1fr;grid-template-rows:1fr 1fr;gap:12px}
   .panel{background:var(--navy);border-radius:18px;display:flex;flex-direction:column;min-height:0;overflow:hidden}
   .panel h2{font-size:14.5px;margin:0;padding:12px 14px 10px;display:flex;align-items:center;gap:8px;font-weight:600}
   .panel h2 .c{background:var(--navy3);color:#fff;border-radius:999px;padding:1px 9px;font-size:12px;font-weight:600}
@@ -165,6 +165,14 @@
     <div class="panel">
       <h2>🙋 آخر المسجّلين</h2>
       <div class="body" id="signups"></div>
+    </div>
+    <div class="panel">
+      <h2>📖 الدروس اللي انطلب شرحها</h2>
+      <div class="body" id="lessons"></div>
+    </div>
+    <div class="panel">
+      <h2>✍️ صحّحلي حلّي</h2>
+      <div class="body" id="grades"></div>
     </div>
     <div class="panel">
       <h2>🚫 الصور المرفوضة</h2>
@@ -302,6 +310,8 @@ function seed(d){
   const list = [];
   (d.signups||[]).slice(0, 8).forEach(x => list.push({ ic:'🎉', t:`${nameOf(x)} سجّل`, s:platform(x.platform), at:x.created_at }));
   (d.questions||[]).slice(0, 8).forEach(x => list.push({ ic:'❓', t:`${nameOf(x)} سأل ${SUBJ[x.subject] || ''}`, s:x.text, qid:x.id, at:x.created_at }));
+  (d.lessons||[]).slice(0, 8).forEach(x => list.push({ ic:'📖', t:`${nameOf(x)} فتح شرح ${SUBJ[x.subject] || ''}`, s:x.lesson, at:x.created_at }));
+  (d.grades||[]).slice(0, 8).forEach(x => list.push({ ic:'✍️', t:`${nameOf(x)} صحّح حلّه ${SUBJ[x.subject] || ''}`, s:`${num(x.earned)} من ${num(x.total)}`, gid:x.id, at:x.created_at }));
   (d.rejects||[]).slice(0, 5).forEach(x => list.push({ ic:'🚫', t:`انرفضت صورة لـ ${nameOf(x)}`, s:STAGE[x.stage] || x.stage, at:x.created_at }));
   (d.cliq||[]).slice(0, 5).forEach(x => list.push({ ic:'💰', t:`طلب تفعيل CliQ من ${nameOf(x)}`, s:`${money(x.amount)} د.أ`, at:x.created_at }));
   (d.payments||[]).slice(0, 5).forEach(x => list.push({ ic:'💳', t:`${nameOf(x)} اشترك`, s:`${money(x.amount)} ${x.currency || ''}`, at:x.paid_at }));
@@ -327,6 +337,18 @@ function diff(a, b){
   (b.questions||[]).filter(x => !oldQ.has(String(x.id))).reverse().forEach(x => {
     pushEvent({ ic:'❓', t:`${nameOf(x)} سأل ${SUBJ[x.subject] || ''}`, s:x.text, qid:x.id });
     beep('q'); notify('❓ سؤال جديد', `${nameOf(x)}: ${x.text || ''}`.slice(0, 120));
+  });
+  // دروس
+  const oldL = ids(a.lessons);
+  (b.lessons||[]).filter(x => !oldL.has(String(x.id))).reverse().forEach(x => {
+    pushEvent({ ic:'📖', t:`${nameOf(x)} فتح شرح ${SUBJ[x.subject] || ''}`, s:x.lesson });
+    beep('q'); notify('📖 شرح درس', `${nameOf(x)}: ${x.lesson || ''}`.slice(0, 120));
+  });
+  // تصحيح
+  const oldG = ids(a.grades);
+  (b.grades||[]).filter(x => !oldG.has(String(x.id))).reverse().forEach(x => {
+    pushEvent({ ic:'✍️', t:`${nameOf(x)} صحّح حلّه ${SUBJ[x.subject] || ''}`, s:`${num(x.earned)} من ${num(x.total)}`, gid:x.id });
+    beep('q'); notify('✍️ تصحيح حل', `${nameOf(x)} • ${num(x.earned)} من ${num(x.total)}`);
   });
   // مرفوضة
   const oldR = ids(a.rejects);
@@ -357,6 +379,8 @@ function render(d){
     ['online_now','فاتحين هلأ', s.online_now, `شافوه اليوم: ${s.seen_today}`, 'g'],
     ['users_today','سجّلوا اليوم', s.users_today, `المجموع: ${s.users_total}`, 'y'],
     ['questions_today','أسئلة اليوم', s.questions_today, `استعمالات: ${s.uses_today}`],
+    ['lessons_today','دروس انشرحت', s.lessons_today, `اليوم • ${s.lessons_users_today || 0} طالب`],
+    ['grades_today','تصحيحات', s.grades_today, `اليوم • ${s.grades_users_today || 0} طالب`],
     ['rejects_today','صور مرفوضة', s.rejects_today, 'اليوم'],
     ['premium_active','مشتركين', s.premium_active, 'اشتراك فعّال'],
     ['paid_today_jod','دخل اليوم', money(s.paid_today_jod), 'دينار (جوجل + CliQ)'],
@@ -383,6 +407,17 @@ function render(d){
       <span class="pill">${esc(SUBJ[x.subject] || x.subject || '')}</span>${x.source === 'text' ? '<span class="pill">مكتوب</span>' : '<span class="pill">صورة</span>'}${x.verified === 'true' ? '<span class="pill g">متراجع ✓</span>' : ''}</div>
       <div class="t3">${esc(x.text)}</div></div><div class="tm">${ago(x.created_at)}</div></div>`).join('') || '<div class="empty">ولا سؤال لسا</div>';
 
+  $('lessons').innerHTML = (d.lessons||[]).map(x => `
+    <div class="row"><div class="mn"><div class="t2">${esc(nameOf(x))}
+      <span class="pill">${esc(SUBJ[x.subject] || x.subject || '')}</span>${x.grade ? `<span class="pill">صف ${esc(x.grade)}</span>` : ''}${x.user_lessons > 1 ? `<span class="pill y">${esc(x.user_lessons)} دروس</span>` : ''}</div>
+      <div class="t3">${esc(x.lesson || '')}${x.unit ? ` — ${esc(x.unit)}` : ''}</div></div><div class="tm">${ago(x.created_at)}</div></div>`).join('') || '<div class="empty">ولا درس لسا</div>';
+
+  gradesById = new Map((d.grades||[]).map(x => [String(x.id), x]));
+  $('grades').innerHTML = (d.grades||[]).map(x => `
+    <div class="row click" data-g="${esc(x.id)}"><div class="mn"><div class="t2">${esc(nameOf(x))}
+      <span class="pill">${esc(SUBJ[x.subject] || x.subject || '')}</span><span class="pill ${VCLS[x.verdict] || ''}">${num(x.earned)} من ${num(x.total)}</span></div>
+      <div class="t3">${esc(x.text || '')}</div></div><div class="tm">${ago(x.created_at)}</div></div>`).join('') || '<div class="empty">ولا تصحيح لسا</div>';
+
   $('rejects').innerHTML = (d.rejects||[]).map(x => `
     <div class="row"><div class="mn"><div class="t2">${esc(nameOf(x))}<span class="pill r">${esc(STAGE[x.stage] || x.stage)}</span></div>
       <div class="t3">${esc(x.issue || x.text || '')}</div></div><div class="tm">${ago(x.created_at)}</div></div>`).join('') || '<div class="empty">ولا صورة انرفضت</div>';
@@ -407,7 +442,7 @@ function render(d){
 function renderFeed(){
   if(!events.length) return;
   $('feed').innerHTML = events.map(e => `
-    <div class="ev ${e.fresh ? 'new' : ''} ${e.qid ? 'row click' : ''}" ${e.qid ? `data-q="${esc(e.qid)}"` : ''} style="${e.qid ? 'padding:9px 8px' : ''}">
+    <div class="ev ${e.fresh ? 'new' : ''} ${(e.qid || e.gid) ? 'row click' : ''}" ${e.qid ? `data-q="${esc(e.qid)}"` : e.gid ? `data-g="${esc(e.gid)}"` : ''} style="${(e.qid || e.gid) ? 'padding:9px 8px' : ''}">
       <div class="ic">${e.ic}</div><div class="mn"><div class="t1">${esc(e.t)}</div>${e.s ? `<div class="t2">${esc(e.s)}</div>` : ''}</div>
       <div class="tm">${e.old ? ago(e.at) : clock(e.at)}</div></div>`).join('');
   events.forEach(e => e.fresh = false);
@@ -416,6 +451,7 @@ function renderFeed(){
 /* ---------- كبسات ---------- */
 document.addEventListener('click', async (e) => {
   const q = e.target.closest('[data-q]'); if(q) return openQuestion(q.dataset.q);
+  const g = e.target.closest('[data-g]'); if(g) return openGrade(g.dataset.g);
   const ok = e.target.closest('[data-ok]'), no = e.target.closest('[data-no]');
   if(ok || no){
     const id = (ok || no).dataset.ok || (ok || no).dataset.no;
@@ -445,6 +481,27 @@ function solutionHtml(title, r){
     + (r.check ? `<div class="note"><b>التحقق:</b> ${esc(r.check)}</div>` : '')
     + (r.tip ? `<div class="note"><b>نصيحة:</b> ${esc(r.tip)}</div>` : '')
     + (r.message ? `<div class="note"><b>ملاحظة:</b> ${esc(r.message)}</div>` : '');
+}
+let gradesById = new Map();
+const VCLS = { correct:'g', partial:'y', wrong:'r' };
+const VAR = { correct:'صح ✓', partial:'جزء منه صح', wrong:'غلط' };
+function num(v){ const n = Number(v || 0); return Number.isInteger(n) ? String(n) : n.toFixed(1); }
+function openGrade(id){
+  const x = gradesById.get(String(id));
+  if(!x){ toast('هالتصحيح مش بالقائمة هلأ'); return; }
+  const steps = Array.isArray(x.steps) ? x.steps : [];
+  const missing = Array.isArray(x.missing) ? x.missing : [];
+  $('sheet').innerHTML = `<button class="close">سكّر ✕</button>
+    <h3>${esc(SUBJ[x.subject] || x.subject || '')} <span class="pill ${VCLS[x.verdict] || ''}">${num(x.earned)} من ${num(x.total)} • ${esc(VAR[x.verdict] || '')}</span></h3>
+    <div class="meta">${esc(nameOf(x))} • ${new Date(x.created_at).toLocaleString('en-GB',{timeZone:'Asia/Amman'})}</div>
+    <div class="q">${esc(x.text || '')}</div>
+    <div class="sec">حل الطالب (زي ما كتبه)</div><div class="note" dir="auto" style="white-space:pre-wrap;text-align:start">${esc(x.student_work || '—')}</div>
+    <div class="sec">شو قاله فهّمني</div><div class="note">${esc(x.summary || '')}</div>
+    ${steps.length ? '<div class="sec">الخطوات</div>' + steps.map((st, i) => `<div class="step"><div class="n">${st.ok ? '✓' : '✗'}</div><div class="x"><b>${esc(st.student || '')}</b><div>${esc(st.comment || '')} (${num(st.marks)})</div></div></div>`).join('') : ''}
+    ${missing.length ? '<div class="sec">ناقصه</div>' + missing.map(m => `<div class="note">• ${esc(m)}</div>`).join('') : ''}
+    <div class="final"><b>الجواب الصح</b><div style="margin-top:4px;line-height:1.7">${esc(x.correct_text || '')}</div>${x.correct_math ? `<div class="math">${tex(x.correct_math)}</div>` : ''}</div>
+    ${x.advice ? `<div class="note"><b>نصيحة:</b> ${esc(x.advice)}</div>` : ''}`;
+  $('modal').classList.remove('hidden');
 }
 async function openQuestion(id){
   $('sheet').innerHTML = '<div class="empty" style="color:#5B6478">لحظة…</div>';
