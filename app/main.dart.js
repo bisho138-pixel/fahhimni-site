@@ -61823,7 +61823,7 @@ r.push(new A.ahI(g.d,q,g.a,e))}q=A.bgv(r,!0,!0,!0)
 r=r.length
 s.push(new A.a_8(new A.aJg(170,10,10,1.05,e),q,e,B.ae,!1,e,e,B.b2r,!0,e,e,r,B.bm,e,e,B.Y,B.bJ,e))
 s.push(B.f9)
-c=J.e(c.a,d)?"Version 63":"\u0646\u0633\u062e\u0629 63"
+c=J.e(c.a,d)?"Version 64":"\u0646\u0633\u062e\u0629 64"
 s.push(A.dP(A.S(c,e,e,e,A.cw(e,e,B.b6,e,e,e,e,e,e,e,e,11,e,e,e,e,e,!0,e,e,e,e,e,e,e,e),e,e),e,e))
 return A.j3(e,e,A.hM(!0,A.b80(A.q1(s,B.aAR,B.ae),f.gaCn()),B.ah,!0))}}
 A.aV_.prototype={
@@ -63185,7 +63185,7 @@ s=1
 break}j=t.N
 i=t.z
 s=7
-return A.u(k.vr("touch_seen",A.ab(["p_platform","web","p_version","63"],j,i),i),$async$vx)
+return A.u(k.vr("touch_seen",A.ab(["p_platform","web","p_version","64"],j,i),i),$async$vx)
 case 7:l=b
 if(t.f.b(l))n.b=A.bpX(A.cz(l,j,i))
 p=2
