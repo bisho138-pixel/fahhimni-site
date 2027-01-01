@@ -61823,7 +61823,7 @@ r.push(new A.ahI(g.d,q,g.a,e))}q=A.bgv(r,!0,!0,!0)
 r=r.length
 s.push(new A.a_8(new A.aJg(170,10,10,1.05,e),q,e,B.ae,!1,e,e,B.b2r,!0,e,e,r,B.bm,e,e,B.Y,B.bJ,e))
 s.push(B.f9)
-c=J.e(c.a,d)?"Version 64":"\u0646\u0633\u062e\u0629 64"
+c=J.e(c.a,d)?"Version 66":"\u0646\u0633\u062e\u0629 66"
 s.push(A.dP(A.S(c,e,e,e,A.cw(e,e,B.b6,e,e,e,e,e,e,e,e,11,e,e,e,e,e,!0,e,e,e,e,e,e,e,e),e,e),e,e))
 return A.j3(e,e,A.hM(!0,A.b80(A.q1(s,B.aAR,B.ae),f.gaCn()),B.ah,!0))}}
 A.aV_.prototype={
@@ -62179,17 +62179,14 @@ asg(){if(this.gR9()){var s=this.w
 s=s==null?null:s.h(0,"created_at")
 s="\u0627\u0633\u062a\u0644\u0645\u0646\u0627 \u0637\u0644\u0628\u0643 \u0628\u062a\u0627\u0631\u064a\u062e "+B.d.gai(A.i(s==null?"":s).split("T"))+"\u060c \u0648\u0628\u064a\u062a\u0641\u0639\u0651\u0644 \u0623\u0648\u0644 \u0645\u0627 \u0646\u062a\u0623\u0643\u062f \u0645\u0646 \u0627\u0644\u062a\u062d\u0648\u064a\u0644."
 return J.e($.aE().a,"en")?"We got your request; it activates once we confirm the transfer.":s}return J.e($.aE().a,"en")?"Pay with CliQ \u2022 activates after we confirm the transfer \u2022 works in the app too":"\u0627\u0644\u062f\u0641\u0639 \u0628\u0643\u0644\u064a\u0643 \u0645\u0646 \u0623\u064a \u0628\u0646\u0643 \u0623\u0648 \u0645\u062d\u0641\u0638\u0629 \u2022 \u0628\u064a\u062a\u0641\u0639\u0651\u0644 \u0627\u0634\u062a\u0631\u0627\u0643\u0643 \u0628\u0639\u062f \u0645\u0627 \u0646\u062a\u0623\u0643\u062f \u0645\u0646 \u0627\u0644\u062a\u062d\u0648\u064a\u0644\u060c \u0639\u0627\u062f\u0629 \u062e\u0644\u0627\u0644 \u0633\u0627\u0639\u0627\u062a \u2022 \u0646\u0641\u0633 \u0627\u0644\u062d\u0633\u0627\u0628 \u0628\u064a\u0634\u062a\u063a\u0644 \u0639\u0644\u0649 \u0627\u0644\u062a\u0637\u0628\u064a\u0642 \u0643\u0645\u0627\u0646"},
-aDs(){var s,r,q,p,o,n=$.cp().b
-if(!(n.w!=null&&n.x!=null))return J.e($.aE().a,"en")?"Until exams end \u2022 one payment":"\u0644\u0622\u062e\u0631 \u0627\u0644\u0627\u0645\u062a\u062d\u0627\u0646\u0627\u062a \u2022 \u062f\u0641\u0639\u0629 \u0648\u062d\u062f\u0629"
-s=n.x
+aDs(){var s,r,q=$.cp().b
+if(!(q.w!=null&&q.x!=null))return J.e($.aE().a,"en")?"The whole semester incl. exams \u2022 one payment":"\u0627\u0644\u0641\u0635\u0644 \u0627\u0644\u062f\u0631\u0627\u0633\u064a \u0643\u0627\u0645\u0644 \u0645\u0639 \u0627\u0644\u0627\u0645\u062a\u062d\u0627\u0646\u0627\u062a \u2022 \u062f\u0641\u0639\u0629 \u0648\u062d\u062f\u0629"
+s=q.x
 s.toString
-r=B.b.aE(A.b3V(s),0,9999)
-s=n.r
-q=s==null
-p=""+r
-o="\u0644\u0646\u0647\u0627\u064a\u0629 \u0627\u0645\u062a\u062d\u0627\u0646\u0627\u062a \u0627\u0644\u062a\u0648\u062c\u064a\u0647\u064a "+A.i(q?"":s)+" \u2022 \u0628\u0627\u0642\u064a "+p+" \u064a\u0648\u0645 \u2022 \u062f\u0641\u0639\u0629 \u0648\u062d\u062f\u0629"
-s="Until the "+A.i(q?"":s)+" Tawjihi exams end \u2022 "+p+" days \u2022 one payment"
-return J.e($.aE().a,"en")?s:o},
+s=""+B.b.aE(A.b3V(s),0,9999)
+r="\u0627\u0644\u0641\u0635\u0644 \u0627\u0644\u062f\u0631\u0627\u0633\u064a \u0643\u0627\u0645\u0644 \u0644\u0622\u062e\u0631 \u0627\u0645\u062a\u062d\u0627\u0646 \u2022 \u0628\u0627\u0642\u064a "+s+" \u064a\u0648\u0645 \u2022 \u062f\u0641\u0639\u0629 \u0648\u062d\u062f\u0629"
+s="The whole semester until the last exam \u2022 "+s+" days \u2022 one payment"
+return J.e($.aE().a,"en")?s:r},
 S(a){var s,r,q,p,o,n,m,l,k,j,i,h,g=this,f=null,e="en",d=$.cp(),c=A.bl3(d.b)
 if(d.b.z)return g.amE(c)
 d=A.x2(f,B.tA,f,f,f,f,f,f,f,f,f,f,f,f,f,f,f)
@@ -62212,7 +62209,7 @@ n=0
 for(;n<p;++n)d.push(new A.bj(B.Dt,A.d_(A.b([B.aEc,B.f8,new A.wv(1,B.lk,A.S(r[n],f,f,f,B.bhR,f,f),f)],q),B.M,B.t,B.F,0,f),f))
 d=A.bY(f,A.hM(!1,new A.bj(B.aAW,A.cb(d,B.a7,B.t,B.F),f),B.ah,!0),B.q,f,f,B.aeF,f,f,f,f,f,f,1/0)
 s=$.aE()
-r=J.e(s.a,e)?"Exam season pass":"\u0628\u0627\u0642\u0629 \u0627\u0644\u062a\u0648\u062c\u064a\u0647\u064a"
+r=J.e(s.a,e)?"Semester pass":"\u0628\u0627\u0642\u0629 \u0627\u0644\u0641\u0635\u0644 \u0627\u0644\u062f\u0631\u0627\u0633\u064a"
 p=g.aDs()
 o=g.a3N("season",J.e(s.a,e)?"JOD 20":"20 \u062f.\u0623")
 m=J.e(s.a,e)?"Best value":"\u0627\u0644\u0623\u0648\u0641\u0631"
@@ -62252,7 +62249,7 @@ $0(){return this.a.e=!1},
 $S:0}
 A.aXh.prototype={
 $1(a){var s,r,q=this,p=A.ch(a,null,t.l).w,o=q.a,n=o.a2x(q.d)
-if(o.d==="season")s=J.e($.aE().a,"en")?"Exam season pass":"\u0628\u0627\u0642\u0629 \u0627\u0644\u062a\u0648\u062c\u064a\u0647\u064a"
+if(o.d==="season")s=J.e($.aE().a,"en")?"Semester pass":"\u0628\u0627\u0642\u0629 \u0627\u0644\u0641\u0635\u0644 \u0627\u0644\u062f\u0631\u0627\u0633\u064a"
 else s=J.e($.aE().a,"en")?"One month":"\u0634\u0647\u0631 \u0648\u0627\u062d\u062f"
 r=q.e
 return new A.bj(new A.aB(20,0,20,p.f.d+20),new A.Pw(q.b,q.c,n,s,r,new A.aXg(o,r,a),null),null)},
@@ -63185,7 +63182,7 @@ s=1
 break}j=t.N
 i=t.z
 s=7
-return A.u(k.vr("touch_seen",A.ab(["p_platform","web","p_version","64"],j,i),i),$async$vx)
+return A.u(k.vr("touch_seen",A.ab(["p_platform","web","p_version","66"],j,i),i),$async$vx)
 case 7:l=b
 if(t.f.b(l))n.b=A.bpX(A.cz(l,j,i))
 p=2
